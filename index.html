@@ -23,8 +23,15 @@
             font-family: 'Inter', sans-serif;
             color: #ffffff;
         }
+        /* Giữ con chuột hiển thị bình thường, sáng trắng */
         body.star-cursor-on, body.star-cursor-on * {
-            cursor: none !important;
+            cursor: default !important;
+        }
+        body.star-cursor-on button,
+        body.star-cursor-on select,
+        body.star-cursor-on label,
+        body.star-cursor-on input[type="range"] {
+            cursor: pointer !important;
         }
         #canvas {
             display: block;
@@ -111,7 +118,7 @@
             animation: floatSlow 4s ease-in-out infinite;
         }
 
-        /* White 3-Point Star Cursor & Trail */
+        /* Star Trail Canvas & Bright White Cursor Halo */
         #trail-canvas {
             position: fixed;
             inset: 0;
@@ -122,13 +129,13 @@
             position: fixed;
             left: 0;
             top: 0;
-            width: 30px;
-            height: 30px;
+            width: 34px;
+            height: 34px;
             pointer-events: none;
             z-index: 100;
-            transform: translate(-50%, -50%);
+            transform: translate(-35%, -35%);
             display: none;
-            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 16px rgba(186, 230, 253, 0.8));
+            filter: drop-shadow(0 0 10px #ffffff) drop-shadow(0 0 22px rgba(255, 255, 255, 0.95));
         }
         body.star-cursor-on #star-cursor {
             display: block;
@@ -143,15 +150,15 @@
     <!-- Star Trail Canvas -->
     <canvas id="trail-canvas"></canvas>
 
-    <!-- White 3-Point Star Custom Cursor -->
+    <!-- Bright White Star Cursor Accent -->
     <div id="star-cursor" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="30" height="30">
-            <path d="M32 4 L39 27 L60 44 L32 37 L4 44 L25 27 Z" fill="#ffffff" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linejoin="round"/>
+        <svg viewBox="0 0 64 64" width="34" height="34">
+            <path d="M32 3 L38 26 L61 32 L38 38 L32 61 L26 38 L3 32 L26 26 Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
         </svg>
     </div>
 
     <!-- Hidden Audio Element for Custom MP3 Files -->
-    <audio id="mp3-player" preload="auto"></audio>
+    <audio id="mp3-player" preload="auto" crossorigin="anonymous"></audio>
 
     <!-- Restore UI Button (Clean View mode) -->
     <button id="restore-ui-btn" class="fixed top-4 right-4 z-50 glass rounded-full px-4 py-2 text-xs tracking-wider text-white/85 hover:text-white flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-500">
@@ -218,12 +225,8 @@
     <!-- Bottom Center Control Bar (Themes + Music Selector) -->
     <div id="bottom-hud" class="hud-layer fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[96vw] max-w-5xl">
         <div class="glass rounded-2xl sm:rounded-full px-3 py-2 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <!-- Theme Pills -->
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full" id="theme-buttons"></div>
-
             <div class="hidden sm:block h-5 w-[1px] bg-white/15 shrink-0"></div>
-
-            <!-- Music Selector & Controls -->
             <div class="flex items-center gap-1.5 max-w-full overflow-x-auto no-scrollbar shrink-0">
                 <button id="auto-cycle-btn" class="glass-btn active rounded-full px-2.5 py-1.5 text-[11px] flex items-center gap-1.5 whitespace-nowrap" title="Tự động chuyển màu">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" id="cycle-dot"></span>
@@ -241,9 +244,7 @@
         </div>
     </div>
 
-    <!-- ========================================================== -->
-    <!-- GREETING CARD MODAL (THIỆP GIÁNG SINH)                     -->
-    <!-- ========================================================== -->
+    <!-- GREETING CARD MODAL -->
     <div id="card-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
         <div class="relative w-full max-w-md glass-strong rounded-3xl p-6 sm:p-8 border border-amber-200/35 overflow-hidden transform scale-95 transition-transform duration-300" id="card-inner">
             <div class="absolute -top-12 -right-12 w-36 h-36 bg-amber-400/20 rounded-full blur-2xl pointer-events-none"></div>
@@ -277,29 +278,24 @@
         </div>
     </div>
 
-    <!-- ========================================================== -->
-    <!-- PHOTO ZOOM LIGHTBOX                                        -->
-    <!-- ========================================================== -->
+    <!-- PHOTO ZOOM LIGHTBOX -->
     <div id="lightbox" class="fixed inset-0 z-[85] bg-black/85 backdrop-blur-md flex items-center justify-center p-6 opacity-0 pointer-events-none transition-opacity duration-300">
         <img id="lightbox-img" src="" alt="Ảnh phóng to" class="max-w-[92vw] max-h-[85vh] rounded-2xl border-2 border-white/40 shadow-2xl">
     </div>
 
-    <!-- ========================================================== -->
-    <!-- CUSTOMIZATION TOOL SIDEBAR (FIREBASE AUTH PROTECTED)       -->
-    <!-- ========================================================== -->
+    <!-- CUSTOMIZATION TOOL SIDEBAR -->
     <aside id="tool-panel" class="fixed top-0 right-0 h-full w-full sm:w-[410px] z-50 glass-strong border-l border-white/15 transform translate-x-full transition-transform duration-300 flex flex-col">
-        <!-- Header -->
         <div class="px-5 py-4 border-b border-white/12 flex items-center justify-between">
             <div>
                 <h2 class="text-base font-semibold tracking-wide flex items-center gap-2">
                     <span>🛠️</span><span>Công cụ tùy chỉnh Noel</span>
                 </h2>
-                <p class="text-[11px] text-white/60 mt-0.5">Thêm ảnh quanh cây, viết thiệp &amp; tải nhạc MP3</p>
+                <p class="text-[11px] text-white/60 mt-0.5">Đồng bộ Google Drive &bull; Ảnh quanh cây, thiệp &amp; MP3</p>
             </div>
             <button id="close-tool-btn" class="w-8 h-8 rounded-full glass-btn flex items-center justify-center text-white/80 hover:text-white">✕</button>
         </div>
 
-        <!-- Firebase Login Panel (NO extra hint sentence as requested) -->
+        <!-- Firebase Login Panel -->
         <div id="auth-panel" class="flex-1 p-5 space-y-4">
             <div class="space-y-3">
                 <div>
@@ -319,13 +315,11 @@
 
         <!-- Unlocked Tool Body -->
         <div id="tool-body" class="hidden flex-1 flex flex-col min-h-0">
-            <!-- Signed-in bar -->
             <div class="px-4 py-2 bg-emerald-500/10 border-b border-white/10 flex items-center justify-between gap-2">
                 <span id="user-email-label" class="text-[11px] text-emerald-300 truncate"></span>
                 <button id="btn-logout" class="text-[11px] text-rose-300 hover:text-rose-200 whitespace-nowrap">Đăng xuất</button>
             </div>
 
-            <!-- Tabs -->
             <div class="grid grid-cols-3 gap-1 p-3 border-b border-white/10">
                 <button data-tab="photos" class="tool-tab active glass-btn rounded-xl py-2 text-xs font-medium flex items-center justify-center gap-1">
                     <span>🖼️</span><span>Ảnh (3D)</span>
@@ -338,14 +332,13 @@
                 </button>
             </div>
 
-            <!-- Tab Contents -->
             <div class="flex-1 overflow-y-auto p-5 space-y-5">
-                <!-- TAB 1: PHOTOS AROUND TREE -->
+                <!-- TAB 1: PHOTOS -->
                 <div id="tab-photos" class="tab-pane space-y-4">
                     <div class="glass rounded-2xl p-4 border border-dashed border-white/25 text-center space-y-2">
                         <div class="text-2xl">📸</div>
                         <p class="text-xs text-white/85 font-medium">Thêm hình ảnh bay xung quanh cây thông</p>
-                        <p class="text-[11px] text-white/55">Hỗ trợ PNG, JPG, WEBP. Rê chuột hoặc chạm để phóng to.</p>
+                        <p class="text-[11px] text-white/55">Tự tải lên Google Drive khi bấm Lưu cài đặt.</p>
                         <label class="inline-flex items-center gap-2 glass-btn active rounded-full px-4 py-2 text-xs mt-1">
                             <span>➕ Chọn ảnh từ máy tính</span>
                             <input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden">
@@ -378,7 +371,7 @@
                     </div>
                 </div>
 
-                <!-- TAB 2: GREETING CARD EDITOR -->
+                <!-- TAB 2: CARD -->
                 <div id="tab-card" class="tab-pane hidden space-y-4">
                     <div class="space-y-3">
                         <div>
@@ -404,12 +397,12 @@
                     </button>
                 </div>
 
-                <!-- TAB 3: MP3 MUSIC MANAGER -->
+                <!-- TAB 3: MUSIC -->
                 <div id="tab-music" class="tab-pane hidden space-y-4">
                     <div class="glass rounded-2xl p-4 border border-dashed border-white/25 text-center space-y-2">
                         <div class="text-2xl">🎧</div>
                         <p class="text-xs text-white/85 font-medium">Thêm file nhạc MP3 / WAV / OGG</p>
-                        <p class="text-[11px] text-white/55">Nhạc tải lên sẽ được thêm ngay vào bộ chọn nhạc ở thanh dưới cùng.</p>
+                        <p class="text-[11px] text-white/55">Tự tải lên Google Drive khi bấm Lưu cài đặt.</p>
                         <label class="inline-flex items-center gap-2 glass-btn active rounded-full px-4 py-2 text-xs mt-1">
                             <span>➕ Tải file nhạc MP3</span>
                             <input id="mp3-upload-input" type="file" accept="audio/*" multiple class="hidden">
@@ -431,10 +424,9 @@
                 </div>
             </div>
 
-            <!-- Footer Save / Reset -->
             <div class="p-4 border-t border-white/12 flex items-center gap-2">
                 <button id="save-state-btn" class="flex-1 glass-btn active rounded-xl py-2.5 text-xs font-medium text-emerald-200 flex items-center justify-center gap-1.5">
-                    <span>💾</span><span>Lưu cài đặt</span>
+                    <span>💾</span><span>Lưu lên Drive</span>
                 </button>
                 <button id="reset-state-btn" class="glass-btn rounded-xl px-3.5 py-2.5 text-xs text-white/70 hover:text-rose-300" title="Khôi phục mặc định">
                     <span>↺</span>
@@ -444,6 +436,28 @@
     </aside>
 
     <script>
+        // ============================================================
+        // 0. GOOGLE APPS SCRIPT DRIVE BRIDGE
+        // ============================================================
+        const DRIVE_API_URL = 'https://script.google.com/macros/s/AKfycbzpdjSEsCJtYhDK8iB3Rqv9U_WioYd6oW3GMXfXJ6uHqeAgG6rAuUcXsSlc-nXmFJJeEA/exec';
+        let isSavingDrive = false;
+
+        function fileToBase64Payload(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const base64 = String(reader.result || '').split(',')[1] || '';
+                    resolve({
+                        name: file.name,
+                        mimeType: file.type || 'application/octet-stream',
+                        base64
+                    });
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
         // ============================================================
         // 1. THEMES & GLOBAL STATE
         // ============================================================
@@ -523,7 +537,7 @@
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
                 el.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
-            }, 2400);
+            }, 2800);
         }
 
         // ============================================================
@@ -600,7 +614,6 @@
             camera.targetZoom = Math.max(0.62, Math.min(1.55, camera.targetZoom - e.deltaY * 0.0008));
         }, { passive: false });
 
-        // Lightbox
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         function openLightbox(src) {
@@ -629,7 +642,7 @@
         }
 
         // ============================================================
-        // 3. SCENE OBJECTS: TREE, RIBBONS, BASE GIFTS, SNOW, STARS
+        // 3. SCENE OBJECTS
         // ============================================================
         const treeParticles = [];
         const ribbonParticles = [];
@@ -642,7 +655,6 @@
         for (let i = 0; i < 160; i++) {
             stars.push({ x: Math.random(), y: Math.random() * 0.72, size: Math.random() * 1.6 + 0.4, phase: Math.random() * Math.PI * 2, speed: Math.random() * 1.8 + 0.6 });
         }
-
         for (let i = 0; i < 1600; i++) {
             const hRatio = Math.pow(Math.random(), 0.85);
             const y = TREE_BASE_Y - hRatio * TREE_HEIGHT;
@@ -652,7 +664,6 @@
             const role = Math.random() < 0.55 ? 'primary' : (Math.random() < 0.7 ? 'secondary' : 'accent');
             treeParticles.push({ x: Math.cos(angle) * r, y, z: Math.sin(angle) * r, baseSize: Math.random() * 2.1 + 0.9, phase: Math.random() * Math.PI * 2, speed: Math.random() * 2.5 + 1.2, role });
         }
-
         for (let s = 0; s < 3; s++) {
             const phaseOffset = (s / 3) * Math.PI * 2;
             for (let i = 0; i < 320; i++) {
@@ -663,7 +674,6 @@
                 ribbonParticles.push({ x: Math.cos(angle) * r, y, z: Math.sin(angle) * r, t, strand: s, size: (1 - t * 0.45) * 2.8 + 1.1, role: s === 0 ? 'accent' : (s === 1 ? 'primary' : 'secondary') });
             }
         }
-
         const GIFT_PALETTES = [
             { box: '#e11d48', lid: '#be123c', ribbon: '#fde047' },
             { box: '#0284c7', lid: '#0369a1', ribbon: '#f8fafc' },
@@ -671,7 +681,6 @@
             { box: '#d97706', lid: '#b45309', ribbon: '#fef08a' },
             { box: '#9333ea', lid: '#7e22ce', ribbon: '#f472b6' }
         ];
-
         const NUM_BASE_GIFTS = 14;
         for (let i = 0; i < NUM_BASE_GIFTS; i++) {
             const angle = (i / NUM_BASE_GIFTS) * Math.PI * 2 + (Math.random() - 0.5) * 0.16;
@@ -679,23 +688,11 @@
             const pal = GIFT_PALETTES[i % GIFT_PALETTES.length];
             const w = 26 + Math.random() * 14;
             const h = 22 + Math.random() * 18;
-            baseGifts.push({
-                x: Math.cos(angle) * ring,
-                z: Math.sin(angle) * ring,
-                y: TREE_BASE_Y - h * 0.5,
-                w, h,
-                pal,
-                tilt: (Math.random() - 0.5) * 0.18
-            });
+            baseGifts.push({ x: Math.cos(angle) * ring, z: Math.sin(angle) * ring, y: TREE_BASE_Y - h * 0.5, w, h, pal, tilt: (Math.random() - 0.5) * 0.18 });
         }
-
         for (let i = 0; i < 180; i++) {
-            snowParticles.push({
-                x: (Math.random() - 0.5) * 1400, y: (Math.random() - 0.5) * 900, z: (Math.random() - 0.5) * 1200,
-                speedY: 18 + Math.random() * 34, driftX: (Math.random() - 0.5) * 14, size: 1.2 + Math.random() * 2.5, alpha: 0.25 + Math.random() * 0.6
-            });
+            snowParticles.push({ x: (Math.random() - 0.5) * 1400, y: (Math.random() - 0.5) * 900, z: (Math.random() - 0.5) * 1200, speedY: 18 + Math.random() * 34, driftX: (Math.random() - 0.5) * 14, size: 1.2 + Math.random() * 2.5, alpha: 0.25 + Math.random() * 0.6 });
         }
-
         const DEFAULT_ORBS = 6;
 
         // ============================================================
@@ -715,13 +712,8 @@
             }
             fireworks.push({ sparks, color });
         }
-
         function spawnShootingStar() {
-            shootingStars.push({
-                x: Math.random() * width * 0.8 + width * 0.1, y: Math.random() * height * 0.28,
-                vx: (Math.random() < 0.5 ? 1 : -1) * (280 + Math.random() * 180), vy: 100 + Math.random() * 80,
-                life: 1.0, len: 85 + Math.random() * 65
-            });
+            shootingStars.push({ x: Math.random() * width * 0.8 + width * 0.1, y: Math.random() * height * 0.28, vx: (Math.random() < 0.5 ? 1 : -1) * (280 + Math.random() * 180), vy: 100 + Math.random() * 80, life: 1.0, len: 85 + Math.random() * 65 });
         }
 
         // ============================================================
@@ -820,7 +812,6 @@
             ];
             const yBase = TREE_BASE_Y + (isReflection ? 2 : 0);
             const alphaMult = isReflection ? 0.3 : 1.0;
-
             ringDefs.forEach((ring, idx) => {
                 const segs = 68;
                 ctx.strokeStyle = rgbStr(currentPalette[ring.role], ring.alpha * alphaMult);
@@ -840,37 +831,24 @@
 
         function drawGiftBox(g, p, isReflection = false) {
             const s = p.scale;
-            const bw = g.w * s;
-            const bh = g.h * s;
-            const lidH = bh * 0.26;
-            const alpha = isReflection ? 0.28 : 0.96;
-
+            const bw = g.w * s, bh = g.h * s, lidH = bh * 0.26;
             ctx.save();
             ctx.translate(p.x, p.y);
-            ctx.globalAlpha = alpha;
+            ctx.globalAlpha = isReflection ? 0.28 : 0.96;
             if (isReflection) ctx.scale(1, -0.75);
-
-            ctx.fillStyle = g.pal.box;
-            ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
-            ctx.fillStyle = 'rgba(0,0,0,0.22)';
-            ctx.fillRect(bw * 0.16, -bh / 2, bw * 0.34, bh);
-            ctx.fillStyle = g.pal.lid;
-            ctx.fillRect(-bw * 0.56, -bh / 2 - lidH * 0.4, bw * 1.12, lidH);
+            ctx.fillStyle = g.pal.box; ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+            ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(bw * 0.16, -bh / 2, bw * 0.34, bh);
+            ctx.fillStyle = g.pal.lid; ctx.fillRect(-bw * 0.56, -bh / 2 - lidH * 0.4, bw * 1.12, lidH);
             ctx.fillStyle = g.pal.ribbon;
             ctx.fillRect(-bw * 0.11, -bh / 2 - lidH * 0.4, bw * 0.22, bh + lidH * 0.4);
             ctx.fillRect(-bw / 2, -bh * 0.08, bw, bh * 0.16);
-
             if (!isReflection) {
                 const bowY = -bh / 2 - lidH * 0.55;
-                ctx.strokeStyle = g.pal.ribbon;
-                ctx.lineWidth = Math.max(1.5, 2.5 * s);
+                ctx.strokeStyle = g.pal.ribbon; ctx.lineWidth = Math.max(1.5, 2.5 * s);
                 ctx.beginPath();
                 ctx.ellipse(-bw * 0.18, bowY, bw * 0.18, bw * 0.1, -0.35, 0, Math.PI * 2);
                 ctx.ellipse(bw * 0.18, bowY, bw * 0.18, bw * 0.1, 0.35, 0, Math.PI * 2);
                 ctx.stroke();
-                ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-                ctx.lineWidth = 1;
-                ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
             }
             ctx.restore();
         }
@@ -890,7 +868,6 @@
             lastPhotoHitboxes = [];
             const count = customPhotos.length > 0 ? customPhotos.length : DEFAULT_ORBS;
             const orbitItems = [];
-
             for (let i = 0; i < count; i++) {
                 const angle = (i / count) * Math.PI * 2 + t * 0.35 * state.photoSpeed;
                 const hRatio = 0.22 + (i % 4) * 0.17;
@@ -900,30 +877,19 @@
                 if (!p) continue;
                 orbitItems.push({ i, p, isCustom: customPhotos.length > 0, item: customPhotos[i] });
             }
-
             orbitItems.sort((a, b) => b.p.z - a.p.z);
-
             orbitItems.forEach(({ i, p, isCustom, item }) => {
                 const isHovered = isCustom && item && item.id === hoveredPhotoId;
                 const zoomMult = isHovered ? 1.55 : 1.0;
                 const sz = 44 * p.scale * state.photoSize * zoomMult;
                 if (sz < 6) return;
-
                 if (isCustom && item) {
-                    lastPhotoHitboxes.push({
-                        x: p.x - sz * 0.56,
-                        y: p.y - sz * 0.56,
-                        w: sz * 1.12,
-                        h: sz * 1.32,
-                        item
-                    });
+                    lastPhotoHitboxes.push({ x: p.x - sz * 0.56, y: p.y - sz * 0.56, w: sz * 1.12, h: sz * 1.32, item });
                 }
-
                 ctx.save();
                 ctx.translate(p.x, p.y);
                 ctx.rotate(isHovered ? 0 : Math.sin(t * 1.2 + i) * 0.08);
-
-                if (isCustom && item && item.img && item.img.complete) {
+                if (isCustom && item && item.img && item.img.complete && item.img.naturalWidth > 0) {
                     ctx.shadowColor = isHovered ? 'rgba(255,255,255,0.95)' : rgbStr(currentPalette.primary, 0.75);
                     ctx.shadowBlur = isHovered ? 24 : 14;
                     ctx.fillStyle = 'rgba(255,255,255,0.94)';
@@ -931,13 +897,11 @@
                     ctx.roundRect(-sz * 0.56, -sz * 0.56, sz * 1.12, sz * 1.32, 6 * p.scale * zoomMult);
                     ctx.fill();
                     ctx.shadowBlur = 0;
-
                     ctx.save();
                     ctx.beginPath();
                     ctx.roundRect(-sz * 0.48, -sz * 0.48, sz * 0.96, sz * 0.96, 4 * p.scale * zoomMult);
                     ctx.clip();
-                    const iw = item.img.width, ih = item.img.height;
-                    const side = Math.min(iw, ih);
+                    const iw = item.img.width, ih = item.img.height, side = Math.min(iw, ih);
                     ctx.drawImage(item.img, (iw - side) / 2, (ih - side) / 2, side, side, -sz * 0.48, -sz * 0.48, sz * 0.96, sz * 0.96);
                     ctx.restore();
                 } else {
@@ -946,13 +910,8 @@
                     grad.addColorStop(0, 'rgba(255,255,255,0.9)');
                     grad.addColorStop(0.5, rgbStr(i % 2 === 0 ? currentPalette.primary : currentPalette.secondary, 0.75));
                     grad.addColorStop(1, rgbStr(currentPalette.accent, 0.25));
-                    ctx.fillStyle = grad;
-                    ctx.beginPath();
-                    ctx.arc(0, 0, orbR, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-                    ctx.lineWidth = 1.2;
-                    ctx.stroke();
+                    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(0, 0, orbR, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.2; ctx.stroke();
                 }
                 ctx.restore();
             });
@@ -965,22 +924,15 @@
             const pulse = 1 + Math.sin(t * 3.5) * 0.1;
             const baseR = 32 * p.scale * pulse;
             const aMult = isReflection ? 0.35 : 1.0;
-
             const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, baseR * 2.4);
             glow.addColorStop(0, `rgba(255,255,255,${0.95 * aMult})`);
             glow.addColorStop(0.25, rgbStr(currentPalette.accent, 0.7 * aMult));
             glow.addColorStop(0.55, rgbStr(currentPalette.primary, 0.25 * aMult));
             glow.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = glow;
-            ctx.beginPath(); ctx.arc(p.x, p.y, baseR * 2.4, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, baseR * 2.4, 0, Math.PI * 2); ctx.fill();
 
             ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(t * 0.6);
-            ctx.strokeStyle = `rgba(255,255,255,${0.85 * aMult})`;
-            ctx.lineWidth = 1.4;
-            ctx.beginPath(); ctx.arc(0, 0, baseR * 0.78, 0, Math.PI * 2); ctx.stroke();
-
+            ctx.translate(p.x, p.y); ctx.rotate(t * 0.6);
             ctx.fillStyle = `rgba(255,255,255,${0.95 * aMult})`;
             ctx.beginPath();
             for (let i = 0; i < 16; i++) {
@@ -989,17 +941,13 @@
                 if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
                 else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
             }
-            ctx.closePath();
-            ctx.fill();
+            ctx.closePath(); ctx.fill();
             ctx.restore();
         }
 
         function drawTreeAndScene(t) {
-            drawConcentricRings(t, true);
-            drawBaseGifts(true);
-
-            ctx.save();
-            ctx.globalCompositeOperation = 'lighter';
+            drawConcentricRings(t, true); drawBaseGifts(true);
+            ctx.save(); ctx.globalCompositeOperation = 'lighter';
             for (let i = 0; i < treeParticles.length; i += 2) {
                 const pt = treeParticles[i];
                 const ry = TREE_BASE_Y + (TREE_BASE_Y - pt.y) * 0.78;
@@ -1009,13 +957,10 @@
                 ctx.fillStyle = rgbStr(currentPalette[pt.role], fade);
                 ctx.beginPath(); ctx.arc(p.x, p.y, pt.baseSize * p.scale, 0, Math.PI * 2); ctx.fill();
             }
-            drawStarburstTop(t, true);
-            ctx.restore();
+            drawStarburstTop(t, true); ctx.restore();
 
             drawConcentricRings(t, false);
-
-            ctx.save();
-            ctx.globalCompositeOperation = 'lighter';
+            ctx.save(); ctx.globalCompositeOperation = 'lighter';
             for (let i = 0; i < treeParticles.length; i++) {
                 const pt = treeParticles[i];
                 const p = project(pt.x, pt.y, pt.z);
@@ -1033,11 +978,8 @@
                 ctx.fillStyle = rgbStr(currentPalette[rp.role], 0.85 * pulse);
                 ctx.beginPath(); ctx.arc(p.x, p.y, rp.size * p.scale * pulse, 0, Math.PI * 2); ctx.fill();
             }
-            drawStarburstTop(t, false);
-            ctx.restore();
-
-            drawBaseGifts(false);
-            drawOrbitingPhotos(t);
+            drawStarburstTop(t, false); ctx.restore();
+            drawBaseGifts(false); drawOrbitingPhotos(t);
         }
 
         function drawSnow(dt) {
@@ -1087,8 +1029,7 @@
 
             if (!isDragging) {
                 if (state.autoRotate) camera.rotY += dt * 0.24;
-                camera.rotY += dragVelY;
-                dragVelY *= 0.94;
+                camera.rotY += dragVelY; dragVelY *= 0.94;
             }
             camera.rotX = lerp(camera.rotX, camera.targetRotX, dt * 6);
             camera.zoom = lerp(camera.zoom, camera.targetZoom, dt * 6);
@@ -1100,14 +1041,11 @@
             meteorTimer -= dt;
             if (meteorTimer <= 0) { spawnShootingStar(); meteorTimer = 4.5 + Math.random() * 6.0; }
 
-            drawBackgroundAndAurora(t);
-            drawFireworksAndMeteors(dt);
-            drawTreeAndScene(t);
-            drawSnow(dt);
+            drawBackgroundAndAurora(t); drawFireworksAndMeteors(dt); drawTreeAndScene(t); drawSnow(dt);
         }
 
         // ============================================================
-        // 7. WHITE 3-POINT STAR CURSOR & STAR TRAIL
+        // 7. BRIGHT WHITE CURSOR + FALLING STAR TRAIL
         // ============================================================
         const starCursorEl = document.getElementById('star-cursor');
         const trailCanvas = document.getElementById('trail-canvas');
@@ -1132,28 +1070,35 @@
             starCursorEl.style.left = `${e.clientX}px`;
             starCursorEl.style.top = `${e.clientY}px`;
             if (starCursorEnabled) {
-                trailStars.push({
-                    x: e.clientX + (Math.random() - 0.5) * 10,
-                    y: e.clientY + (Math.random() - 0.5) * 10,
-                    vx: (Math.random() - 0.5) * 1.1,
-                    vy: Math.random() * 1.2 + 0.3,
-                    size: Math.random() * 4.5 + 3.5,
-                    life: 1
-                });
+                const count = Math.random() < 0.45 ? 2 : 1;
+                for (let k = 0; k < count; k++) {
+                    trailStars.push({
+                        x: e.clientX + (Math.random() - 0.5) * 14,
+                        y: e.clientY + (Math.random() - 0.5) * 14,
+                        vx: (Math.random() - 0.5) * 1.4,
+                        vy: Math.random() * 2.2 + 1.1,
+                        rot: Math.random() * Math.PI,
+                        vRot: (Math.random() - 0.5) * 0.12,
+                        size: Math.random() * 5.5 + 4.0,
+                        life: 1
+                    });
+                }
             }
         });
 
-        function drawMiniStar(x, y, r, alpha) {
+        function drawMiniStar(s) {
             tCtx.save();
-            tCtx.translate(x, y);
-            tCtx.globalAlpha = alpha;
+            tCtx.translate(s.x, s.y);
+            tCtx.rotate(s.rot);
+            tCtx.globalAlpha = s.life;
             tCtx.fillStyle = '#ffffff';
-            tCtx.shadowColor = '#bae6fd';
-            tCtx.shadowBlur = 10;
+            tCtx.shadowColor = '#ffffff';
+            tCtx.shadowBlur = 14;
             tCtx.beginPath();
-            for (let i = 0; i < 6; i++) {
-                const rad = i % 2 === 0 ? r : r * 0.35;
-                const ang = (i * Math.PI) / 3 - Math.PI / 2;
+            const r = s.size * s.life;
+            for (let i = 0; i < 8; i++) {
+                const rad = i % 2 === 0 ? r : r * 0.32;
+                const ang = (i * Math.PI) / 4;
                 if (i === 0) tCtx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
                 else tCtx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
             }
@@ -1168,55 +1113,23 @@
                 const s = trailStars[i];
                 s.x += s.vx;
                 s.y += s.vy;
-                s.life -= 0.036;
+                s.vy += 0.045;
+                s.rot += s.vRot;
+                s.life -= 0.028;
                 if (s.life <= 0) trailStars.splice(i, 1);
-                else drawMiniStar(s.x, s.y, s.size * s.life, s.life);
+                else drawMiniStar(s);
             }
             requestAnimationFrame(loopTrail);
         })();
 
         // ============================================================
-        // 8. MUSIC ENGINE (3 SYNTH MELODIES + CUSTOM MP3 UPLOADS)
+        // 8. MUSIC ENGINE
         // ============================================================
-        const N = {
-            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, R: 0
-        };
-
+        const N = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, R: 0 };
         const BUILTIN_TRACKS = [
-            {
-                id: 'jingle', type: 'synth', name: '🔔 Jingle Bells (Hộp nhạc)',
-                notes: [
-                    [N.E5, 280], [N.E5, 280], [N.E5, 560], [N.E5, 280], [N.E5, 280], [N.E5, 560],
-                    [N.E5, 280], [N.G5, 280], [N.C5, 390], [N.D5, 170], [N.E5, 920],
-                    [N.F5, 280], [N.F5, 280], [N.F5, 390], [N.F5, 170],
-                    [N.F5, 280], [N.E5, 280], [N.E5, 280], [N.E5, 140], [N.E5, 140],
-                    [N.E5, 280], [N.D5, 280], [N.D5, 280], [N.E5, 280], [N.D5, 520], [N.G5, 560], [N.R, 300]
-                ]
-            },
-            {
-                id: 'silent', type: 'synth', name: '🌙 Silent Night (Hộp nhạc)',
-                notes: [
-                    [N.G4, 480], [N.A4, 180], [N.G4, 340], [N.E4, 920],
-                    [N.G4, 480], [N.A4, 180], [N.G4, 340], [N.E4, 920],
-                    [N.D5, 620], [N.D5, 320], [N.B4, 900],
-                    [N.C5, 620], [N.C5, 320], [N.G4, 900],
-                    [N.A4, 620], [N.A4, 320], [N.C5, 480], [N.B4, 180], [N.A4, 320],
-                    [N.G4, 480], [N.A4, 180], [N.G4, 320], [N.E4, 900], [N.R, 350]
-                ]
-            },
-            {
-                id: 'wish', type: 'synth', name: '🎄 We Wish You a Merry Christmas',
-                notes: [
-                    [N.D4, 320], [N.G4, 320], [N.G4, 160], [N.A4, 160], [N.G4, 160], [N.F4, 160],
-                    [N.E4, 320], [N.E4, 320], [N.E4, 320],
-                    [N.A4, 320], [N.A4, 160], [N.B4, 160], [N.A4, 160], [N.G4, 160],
-                    [N.F4, 320], [N.D4, 320], [N.D4, 320],
-                    [N.B4, 320], [N.B4, 160], [N.C5, 160], [N.B4, 160], [N.A4, 160],
-                    [N.G4, 320], [N.E4, 320], [N.D4, 160], [N.D4, 160],
-                    [N.E4, 320], [N.A4, 320], [N.F4, 320], [N.G4, 720], [N.R, 300]
-                ]
-            }
+            { id: 'jingle', type: 'synth', name: '🔔 Jingle Bells (Hộp nhạc)', notes: [[N.E5, 280], [N.E5, 280], [N.E5, 560], [N.E5, 280], [N.E5, 280], [N.E5, 560], [N.E5, 280], [N.G5, 280], [N.C5, 390], [N.D5, 170], [N.E5, 920], [N.F5, 280], [N.F5, 280], [N.F5, 390], [N.F5, 170], [N.F5, 280], [N.E5, 280], [N.E5, 280], [N.E5, 140], [N.E5, 140], [N.E5, 280], [N.D5, 280], [N.D5, 280], [N.E5, 280], [N.D5, 520], [N.G5, 560], [N.R, 300]] },
+            { id: 'silent', type: 'synth', name: '🌙 Silent Night (Hộp nhạc)', notes: [[N.G4, 480], [N.A4, 180], [N.G4, 340], [N.E4, 920], [N.G4, 480], [N.A4, 180], [N.G4, 340], [N.E4, 920], [N.D5, 620], [N.D5, 320], [N.B4, 900], [N.C5, 620], [N.C5, 320], [N.G4, 900], [N.A4, 620], [N.A4, 320], [N.C5, 480], [N.B4, 180], [N.A4, 320], [N.G4, 480], [N.A4, 180], [N.G4, 320], [N.E4, 900], [N.R, 350]] },
+            { id: 'wish', type: 'synth', name: '🎄 We Wish You a Merry Christmas', notes: [[N.D4, 320], [N.G4, 320], [N.G4, 160], [N.A4, 160], [N.G4, 160], [N.F4, 160], [N.E4, 320], [N.E4, 320], [N.E4, 320], [N.A4, 320], [N.A4, 160], [N.B4, 160], [N.A4, 160], [N.G4, 160], [N.F4, 320], [N.D4, 320], [N.D4, 320], [N.B4, 320], [N.B4, 160], [N.C5, 160], [N.B4, 160], [N.A4, 160], [N.G4, 320], [N.E4, 320], [N.D4, 160], [N.D4, 160], [N.E4, 320], [N.A4, 320], [N.F4, 320], [N.G4, 720], [N.R, 300]] }
         ];
 
         let playlist = [...BUILTIN_TRACKS];
@@ -1226,26 +1139,20 @@
         let synthTimeout = null;
         let noteIdx = 0;
         const mp3Player = document.getElementById('mp3-player');
-
         mp3Player.addEventListener('ended', () => nextTrack());
 
         function playChime(freq, durMs) {
             if (!audioCtx || freq === 0) return;
             const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now);
+            const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+            osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
             const vol = Math.max(0.001, 0.14 * state.volume);
             gain.gain.setValueAtTime(0.001, now);
             gain.gain.linearRampToValueAtTime(vol, now + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.0008, now + durMs / 1000 + 0.45);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + durMs / 1000 + 0.5);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + durMs / 1000 + 0.5);
         }
-
         function scheduleSynthNote() {
             const tr = playlist[currentTrackIdx];
             if (!isPlaying || !tr || tr.type !== 'synth') return;
@@ -1254,12 +1161,7 @@
             noteIdx = (noteIdx + 1) % tr.notes.length;
             synthTimeout = setTimeout(scheduleSynthNote, dur);
         }
-
-        function stopCurrentAudio() {
-            clearTimeout(synthTimeout);
-            mp3Player.pause();
-        }
-
+        function stopCurrentAudio() { clearTimeout(synthTimeout); mp3Player.pause(); }
         function playCurrentTrack() {
             stopCurrentAudio();
             const tr = playlist[currentTrackIdx];
@@ -1267,13 +1169,9 @@
             isPlaying = true;
             document.getElementById('play-icon').textContent = '⏸';
             if (tr.type === 'synth') {
-                if (!audioCtx) {
-                    const AC = window.AudioContext || window.webkitAudioContext;
-                    audioCtx = new AC();
-                }
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 if (audioCtx.state === 'suspended') audioCtx.resume();
-                noteIdx = 0;
-                scheduleSynthNote();
+                noteIdx = 0; scheduleSynthNote();
             } else {
                 mp3Player.src = tr.url;
                 mp3Player.volume = state.volume;
@@ -1281,40 +1179,21 @@
             }
             renderMusicUI();
         }
-
         function togglePlayPause() {
-            if (isPlaying) {
-                isPlaying = false;
-                stopCurrentAudio();
-                document.getElementById('play-icon').textContent = '▶';
-            } else {
-                playCurrentTrack();
-            }
+            if (isPlaying) { isPlaying = false; stopCurrentAudio(); document.getElementById('play-icon').textContent = '▶'; }
+            else playCurrentTrack();
         }
-
-        function nextTrack() {
-            currentTrackIdx = (currentTrackIdx + 1) % playlist.length;
-            playCurrentTrack();
-        }
-
-        function prevTrack() {
-            currentTrackIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length;
-            playCurrentTrack();
-        }
+        function nextTrack() { currentTrackIdx = (currentTrackIdx + 1) % playlist.length; playCurrentTrack(); }
+        function prevTrack() { currentTrackIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length; playCurrentTrack(); }
 
         function renderMusicUI() {
             const sel = document.getElementById('music-select');
             const list = document.getElementById('track-list');
             document.getElementById('track-count').textContent = playlist.length;
-
-            sel.innerHTML = '';
-            list.innerHTML = '';
-
+            sel.innerHTML = ''; list.innerHTML = '';
             playlist.forEach((tr, idx) => {
                 const opt = document.createElement('option');
-                opt.value = idx;
-                opt.textContent = tr.name;
-                opt.className = 'bg-slate-900 text-white';
+                opt.value = idx; opt.textContent = tr.name; opt.className = 'bg-slate-900 text-white';
                 if (idx === currentTrackIdx) opt.selected = true;
                 sel.appendChild(opt);
 
@@ -1329,83 +1208,57 @@
                 `;
                 list.appendChild(row);
             });
-
-            list.querySelectorAll('[data-play]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    currentTrackIdx = parseInt(btn.getAttribute('data-play'));
-                    playCurrentTrack();
-                });
-            });
-            list.querySelectorAll('[data-del-track]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const idx = parseInt(btn.getAttribute('data-del-track'));
-                    const removed = playlist.splice(idx, 1)[0];
-                    if (removed && removed.url) URL.revokeObjectURL(removed.url);
-                    if (currentTrackIdx >= playlist.length) currentTrackIdx = 0;
-                    if (isPlaying) playCurrentTrack();
-                    else renderMusicUI();
-                    showToast('Đã xóa file nhạc', '🗑️');
-                });
-            });
+            list.querySelectorAll('[data-play]').forEach(btn => btn.addEventListener('click', () => { currentTrackIdx = parseInt(btn.getAttribute('data-play')); playCurrentTrack(); }));
+            list.querySelectorAll('[data-del-track]').forEach(btn => btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-del-track'));
+                const removed = playlist.splice(idx, 1)[0];
+                if (removed && removed.blobUrl) URL.revokeObjectURL(removed.blobUrl);
+                if (currentTrackIdx >= playlist.length) currentTrackIdx = 0;
+                if (isPlaying) playCurrentTrack(); else renderMusicUI();
+                showToast('Đã xóa bài nhạc (nhớ bấm Lưu lên Drive)', '🗑️');
+            }));
         }
 
         // ============================================================
-        // 9. UI WIRING: THEMES, CARD, TOOL PANEL, UPLOADS, STORAGE
+        // 9. UI WIRING & DRIVE SYNC
         // ============================================================
         const themeBtnsContainer = document.getElementById('theme-buttons');
         const activeThemeNameEl = document.getElementById('active-theme-name');
-
         THEMES.forEach((th, idx) => {
             const btn = document.createElement('button');
             btn.className = 'glass-btn rounded-full px-3 py-1.5 text-[11px] flex items-center gap-1.5 whitespace-nowrap text-white/85';
             btn.innerHTML = `<span class="w-2 h-2 rounded-full" style="background:${th.dot}; box-shadow:0 0 8px ${th.dot}"></span><span>${th.name}</span>`;
-            btn.addEventListener('click', () => {
-                activeThemeIdx = idx; cycleTimer = 0; updateThemeUI();
-            });
+            btn.addEventListener('click', () => { activeThemeIdx = idx; cycleTimer = 0; updateThemeUI(); });
             themeBtnsContainer.appendChild(btn);
         });
-
         function updateThemeUI() {
             const th = THEMES[activeThemeIdx];
             activeThemeNameEl.textContent = `${th.name} (${th.enName})`;
             Array.from(themeBtnsContainer.children).forEach((el, i) => el.classList.toggle('active', i === activeThemeIdx));
         }
 
-        document.querySelectorAll('[data-toggle]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const key = btn.getAttribute('data-toggle');
-                state[key] = !state[key];
-                btn.classList.toggle('active', state[key]);
-            });
-        });
-
+        document.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-toggle');
+            state[key] = !state[key];
+            btn.classList.toggle('active', state[key]);
+        }));
         document.getElementById('auto-cycle-btn').addEventListener('click', () => {
             autoCycle = !autoCycle;
             document.getElementById('auto-cycle-btn').classList.toggle('active', autoCycle);
             const dot = document.getElementById('cycle-dot');
-            dot.classList.toggle('bg-emerald-400', autoCycle);
-            dot.classList.toggle('animate-pulse', autoCycle);
-            dot.classList.toggle('bg-white/40', !autoCycle);
+            dot.classList.toggle('bg-emerald-400', autoCycle); dot.classList.toggle('animate-pulse', autoCycle); dot.classList.toggle('bg-white/40', !autoCycle);
         });
-
         document.getElementById('play-pause-btn').addEventListener('click', togglePlayPause);
         document.getElementById('next-track-btn').addEventListener('click', nextTrack);
         document.getElementById('prev-track-btn').addEventListener('click', prevTrack);
-        document.getElementById('music-select').addEventListener('change', (e) => {
-            currentTrackIdx = parseInt(e.target.value);
-            playCurrentTrack();
-        });
+        document.getElementById('music-select').addEventListener('change', (e) => { currentTrackIdx = parseInt(e.target.value); playCurrentTrack(); });
 
         const hudIds = ['top-hud', 'bottom-hud', 'badge-block', 'float-card-trigger'];
         const restoreBtn = document.getElementById('restore-ui-btn');
         function setCleanView(hide) {
             state.cleanView = hide;
-            hudIds.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.classList.toggle('hud-hidden', hide);
-            });
-            restoreBtn.style.opacity = hide ? '1' : '0';
-            restoreBtn.style.pointerEvents = hide ? 'auto' : 'none';
+            hudIds.forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('hud-hidden', hide); });
+            restoreBtn.style.opacity = hide ? '1' : '0'; restoreBtn.style.pointerEvents = hide ? 'auto' : 'none';
         }
         document.getElementById('clean-view-btn').addEventListener('click', () => setCleanView(true));
         restoreBtn.addEventListener('click', () => setCleanView(false));
@@ -1422,52 +1275,26 @@
             document.getElementById('input-card-msg').value = cardData.msg;
             document.getElementById('input-card-from').value = cardData.from;
         }
-        function openCard() {
-            syncCardDisplay();
-            cardModal.classList.remove('opacity-0', 'pointer-events-none');
-            cardInner.classList.remove('scale-95');
-            cardInner.classList.add('scale-100');
-        }
-        function closeCard() {
-            cardModal.classList.add('opacity-0', 'pointer-events-none');
-            cardInner.classList.add('scale-95');
-            cardInner.classList.remove('scale-100');
-        }
+        function openCard() { syncCardDisplay(); cardModal.classList.remove('opacity-0', 'pointer-events-none'); cardInner.classList.remove('scale-95'); cardInner.classList.add('scale-100'); }
+        function closeCard() { cardModal.classList.add('opacity-0', 'pointer-events-none'); cardInner.classList.add('scale-95'); cardInner.classList.remove('scale-100'); }
         document.getElementById('open-card-btn').addEventListener('click', openCard);
         document.getElementById('float-card-trigger').addEventListener('click', openCard);
         document.getElementById('close-card-btn').addEventListener('click', closeCard);
         cardModal.addEventListener('click', (e) => { if (e.target === cardModal) closeCard(); });
 
         const toolPanel = document.getElementById('tool-panel');
-        function openTool(tabName = 'photos') {
-            toolPanel.classList.remove('translate-x-full');
-            switchTab(tabName);
-        }
-        function closeTool() {
-            toolPanel.classList.add('translate-x-full');
-        }
+        function openTool(tabName = 'photos') { toolPanel.classList.remove('translate-x-full'); switchTab(tabName); }
+        function closeTool() { toolPanel.classList.add('translate-x-full'); }
         document.getElementById('open-tool-btn').addEventListener('click', () => openTool('photos'));
         document.getElementById('close-tool-btn').addEventListener('click', closeTool);
-        document.getElementById('edit-card-from-modal-btn').addEventListener('click', () => {
-            closeCard();
-            openTool('card');
-        });
-        document.getElementById('preview-card-btn').addEventListener('click', () => {
-            closeTool();
-            openCard();
-        });
+        document.getElementById('edit-card-from-modal-btn').addEventListener('click', () => { closeCard(); openTool('card'); });
+        document.getElementById('preview-card-btn').addEventListener('click', () => { closeTool(); openCard(); });
 
         function switchTab(name) {
-            document.querySelectorAll('.tool-tab').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-tab') === name);
-            });
-            document.querySelectorAll('.tab-pane').forEach(pane => {
-                pane.classList.toggle('hidden', pane.id !== `tab-${name}`);
-            });
+            document.querySelectorAll('.tool-tab').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-tab') === name));
+            document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.toggle('hidden', pane.id !== `tab-${name}`));
         }
-        document.querySelectorAll('.tool-tab').forEach(btn => {
-            btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
-        });
+        document.querySelectorAll('.tool-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
 
         ['title', 'to', 'msg', 'from'].forEach(field => {
             document.getElementById(`input-card-${field}`).addEventListener('input', (e) => {
@@ -1489,13 +1316,11 @@
                 `;
                 grid.appendChild(cell);
             });
-            grid.querySelectorAll('[data-del-photo]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    customPhotos.splice(parseInt(btn.getAttribute('data-del-photo')), 1);
-                    renderPhotoList();
-                    showToast('Đã xóa ảnh', '🗑️');
-                });
-            });
+            grid.querySelectorAll('[data-del-photo]').forEach(btn => btn.addEventListener('click', () => {
+                customPhotos.splice(parseInt(btn.getAttribute('data-del-photo')), 1);
+                renderPhotoList();
+                showToast('Đã xóa ảnh (nhớ bấm Lưu lên Drive)', '🗑️');
+            }));
         }
 
         document.getElementById('photo-upload-input').addEventListener('change', (e) => {
@@ -1506,43 +1331,44 @@
                 reader.onload = (ev) => {
                     const src = ev.target.result;
                     const img = new Image();
+                    img.crossOrigin = 'anonymous';
                     img.src = src;
-                    customPhotos.push({ id: Date.now() + Math.random(), src, img, name: file.name });
+                    customPhotos.push({ id: Date.now() + Math.random(), src, img, name: file.name, file, uploaded: false });
                     renderPhotoList();
                 };
                 reader.readAsDataURL(file);
             });
             e.target.value = '';
-            showToast(`Đã thêm ${files.length} ảnh quanh cây thông!`, '🖼️');
+            showToast(`Đã chọn ${files.length} ảnh — bấm Lưu lên Drive để giữ mãi!`, '🖼️');
         });
 
         document.getElementById('clear-photos-btn').addEventListener('click', () => {
-            customPhotos = [];
-            renderPhotoList();
-            showToast('Đã xóa tất cả ảnh', '🗑️');
+            customPhotos = []; renderPhotoList(); showToast('Đã xóa danh sách ảnh', '🗑️');
         });
 
-        document.getElementById('photo-size-slider').addEventListener('input', (e) => {
-            state.photoSize = parseFloat(e.target.value);
-            document.getElementById('photo-size-val').textContent = `${state.photoSize.toFixed(1)}x`;
-        });
-        document.getElementById('photo-speed-slider').addEventListener('input', (e) => {
-            state.photoSpeed = parseFloat(e.target.value);
-            document.getElementById('photo-speed-val').textContent = `${state.photoSpeed.toFixed(1)}x`;
-        });
+        document.getElementById('photo-size-slider').addEventListener('input', (e) => { state.photoSize = parseFloat(e.target.value); document.getElementById('photo-size-val').textContent = `${state.photoSize.toFixed(1)}x`; });
+        document.getElementById('photo-speed-slider').addEventListener('input', (e) => { state.photoSpeed = parseFloat(e.target.value); document.getElementById('photo-speed-val').textContent = `${state.photoSpeed.toFixed(1)}x`; });
 
         document.getElementById('mp3-upload-input').addEventListener('change', (e) => {
             const files = Array.from(e.target.files || []);
             if (!files.length) return;
             files.forEach(file => {
-                const url = URL.createObjectURL(file);
+                const blobUrl = URL.createObjectURL(file);
                 const cleanName = file.name.replace(/\.[^/.]+$/, '');
-                playlist.push({ id: 'mp3_' + Date.now() + Math.random(), type: 'mp3', name: `🎧 ${cleanName}`, url });
+                playlist.push({
+                    id: 'mp3_' + Date.now() + Math.random(),
+                    type: 'mp3',
+                    name: `🎧 ${cleanName}`,
+                    url: blobUrl,
+                    blobUrl,
+                    file,
+                    uploaded: false
+                });
             });
             currentTrackIdx = playlist.length - files.length;
             playCurrentTrack();
             e.target.value = '';
-            showToast(`Đã thêm ${files.length} bài nhạc MP3!`, '🎵');
+            showToast(`Đã thêm ${files.length} bài MP3 — bấm Lưu lên Drive!`, '🎵');
         });
 
         document.getElementById('volume-slider').addEventListener('input', (e) => {
@@ -1551,79 +1377,187 @@
             document.getElementById('volume-val').textContent = `${Math.round(state.volume * 100)}%`;
         });
 
-        function saveSettings() {
+        function saveLocalCache() {
             try {
-                const payload = {
-                    cardData,
-                    photoSize: state.photoSize,
-                    photoSpeed: state.photoSpeed,
-                    volume: state.volume,
-                    activeThemeIdx,
-                    photos: customPhotos.slice(0, 12).map(p => ({ src: p.src, name: p.name }))
-                };
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-                showToast('Đã lưu lời chúc & cài đặt!', '💾');
-            } catch (err) {
-                showToast('Ảnh hơi lớn, đã lưu nội dung thiệp!', '⚠️');
-            }
-        }
-
-        function loadSettings() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return;
-                const data = JSON.parse(raw);
-                if (data.cardData) cardData = { ...defaultCard, ...data.cardData };
-                if (typeof data.photoSize === 'number') state.photoSize = data.photoSize;
-                if (typeof data.photoSpeed === 'number') state.photoSpeed = data.photoSpeed;
-                if (typeof data.volume === 'number') state.volume = data.volume;
-                if (typeof data.activeThemeIdx === 'number') activeThemeIdx = data.activeThemeIdx;
-                if (Array.isArray(data.photos)) {
-                    customPhotos = data.photos.map(p => {
-                        const img = new Image();
-                        img.src = p.src;
-                        return { id: Math.random(), src: p.src, img, name: p.name };
-                    });
-                }
+                const safePhotos = customPhotos
+                    .filter(p => p.uploaded || (typeof p.src === 'string' && p.src.startsWith('http')))
+                    .slice(0, 12)
+                    .map(p => ({ src: p.src, name: p.name }));
+                const safeTracks = playlist
+                    .filter(t => t.type === 'mp3' && t.uploaded && t.url && t.url.startsWith('http'))
+                    .map(t => ({ id: t.id, type: 'mp3', name: t.name, url: t.url }));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    cardData, photoSize: state.photoSize, photoSpeed: state.photoSpeed,
+                    volume: state.volume, activeThemeIdx, photos: safePhotos, customTracks: safeTracks
+                }));
             } catch (e) {}
         }
 
-        document.getElementById('save-state-btn').addEventListener('click', saveSettings);
-        document.getElementById('reset-state-btn').addEventListener('click', () => {
+        function applyLoadedPayload(data) {
+            if (!data) return;
+            if (data.cardData) cardData = { ...defaultCard, ...data.cardData };
+            if (typeof data.photoSize === 'number') state.photoSize = data.photoSize;
+            if (typeof data.photoSpeed === 'number') state.photoSpeed = data.photoSpeed;
+            if (typeof data.volume === 'number') { state.volume = data.volume; mp3Player.volume = state.volume; }
+            if (typeof data.activeThemeIdx === 'number') activeThemeIdx = data.activeThemeIdx;
+
+            if (Array.isArray(data.photos)) {
+                customPhotos = data.photos.map(p => {
+                    const img = new Image();
+                    img.crossOrigin = 'anonymous';
+                    img.src = p.src;
+                    return { id: Math.random(), src: p.src, img, name: p.name || 'photo', uploaded: true };
+                });
+            }
+
+            const uploadedTracks = Array.isArray(data.customTracks)
+                ? data.customTracks.map(t => ({ ...t, type: 'mp3', uploaded: true }))
+                : [];
+            playlist = [...BUILTIN_TRACKS, ...uploadedTracks];
+            if (currentTrackIdx >= playlist.length) currentTrackIdx = 0;
+
+            syncCardDisplay();
+            renderPhotoList();
+            renderMusicUI();
+            updateThemeUI();
+            document.getElementById('photo-size-slider').value = state.photoSize;
+            document.getElementById('photo-size-val').textContent = `${state.photoSize.toFixed(1)}x`;
+            document.getElementById('photo-speed-slider').value = state.photoSpeed;
+            document.getElementById('photo-speed-val').textContent = `${state.photoSpeed.toFixed(1)}x`;
+            document.getElementById('volume-slider').value = state.volume;
+            document.getElementById('volume-val').textContent = `${Math.round(state.volume * 100)}%`;
+        }
+
+        function loadLocalCache() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) applyLoadedPayload(JSON.parse(raw));
+            } catch (e) {}
+        }
+
+        async function loadFromDrive() {
+            try {
+                const res = await fetch(`${DRIVE_API_URL}?action=load&t=${Date.now()}`);
+                const json = await res.json();
+                const payload = json && json.data ? json.data : json;
+                if (payload && (payload.cardData || payload.photos || payload.customTracks)) {
+                    applyLoadedPayload(payload);
+                    saveLocalCache();
+                }
+            } catch (e) {
+                console.warn('Drive load fallback:', e);
+            }
+        }
+
+        async function saveToDrive() {
+            if (isSavingDrive) return;
+            isSavingDrive = true;
+            const btn = document.getElementById('save-state-btn');
+            const oldHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span><span>Đang tải lên Drive...</span>';
+
+            try {
+                const newPhotoPayloads = [];
+                for (const ph of customPhotos) {
+                    if (!ph.uploaded && ph.file) {
+                        newPhotoPayloads.push(await fileToBase64Payload(ph.file));
+                    }
+                }
+
+                const newMusicPayloads = [];
+                for (const tr of playlist) {
+                    if (tr.type === 'mp3' && !tr.uploaded && tr.file) {
+                        newMusicPayloads.push({
+                            name: tr.name,
+                            payload: await fileToBase64Payload(tr.file)
+                        });
+                    }
+                }
+
+                const existingPhotoUrls = customPhotos
+                    .filter(p => p.uploaded && typeof p.src === 'string' && p.src.startsWith('http'))
+                    .map(p => ({ src: p.src, name: p.name }));
+
+                const existingTracks = playlist
+                    .filter(t => t.type === 'mp3' && t.uploaded && t.url && t.url.startsWith('http'))
+                    .map(t => ({ id: t.id, type: 'mp3', name: t.name, url: t.url }));
+
+                const body = {
+                    action: 'save',
+                    payload: {
+                        cardData,
+                        photoSize: state.photoSize,
+                        photoSpeed: state.photoSpeed,
+                        volume: state.volume,
+                        activeThemeIdx,
+                        existingPhotos: existingPhotoUrls,
+                        existingTracks
+                    },
+                    newPhotos: newPhotoPayloads,
+                    newMusic: newMusicPayloads
+                };
+
+                const res = await fetch(DRIVE_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(body)
+                });
+                const json = await res.json();
+                if (json && json.ok === false) throw new Error(json.error || 'Lỗi lưu Drive');
+
+                if (json && json.data) {
+                    applyLoadedPayload(json.data);
+                } else {
+                    await loadFromDrive();
+                }
+                saveLocalCache();
+                showToast('Đã lưu thiệp, ảnh & MP3 lên Google Drive!', '☁️');
+            } catch (err) {
+                console.error(err);
+                saveLocalCache();
+                showToast('Lưu Drive lỗi: ' + (err.message || 'Kiểm tra Apps Script'), '⚠️');
+            } finally {
+                isSavingDrive = false;
+                btn.disabled = false;
+                btn.innerHTML = oldHtml;
+            }
+        }
+
+        document.getElementById('save-state-btn').addEventListener('click', saveToDrive);
+
+        document.getElementById('reset-state-btn').addEventListener('click', async () => {
             localStorage.removeItem(STORAGE_KEY);
             cardData = { ...defaultCard };
             customPhotos = [];
+            playlist = [...BUILTIN_TRACKS];
+            currentTrackIdx = 0;
             state.photoSize = 1.0;
             state.photoSpeed = 1.0;
-            document.getElementById('photo-size-slider').value = 1.0;
-            document.getElementById('photo-size-val').textContent = '1.0x';
-            document.getElementById('photo-speed-slider').value = 1.0;
-            document.getElementById('photo-speed-val').textContent = '1.0x';
-            syncCardDisplay();
-            renderPhotoList();
+            applyLoadedPayload({ cardData, photos: [], customTracks: [], photoSize: 1.0, photoSpeed: 1.0 });
+            try {
+                await fetch(DRIVE_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'reset' })
+                });
+            } catch (e) {}
             showToast('Đã khôi phục mặc định', '↺');
         });
 
-        loadSettings();
+        loadLocalCache();
         syncCardDisplay();
         renderPhotoList();
         renderMusicUI();
         updateThemeUI();
-        document.getElementById('photo-size-slider').value = state.photoSize;
-        document.getElementById('photo-size-val').textContent = `${state.photoSize.toFixed(1)}x`;
-        document.getElementById('photo-speed-slider').value = state.photoSpeed;
-        document.getElementById('photo-speed-val').textContent = `${state.photoSpeed.toFixed(1)}x`;
-        document.getElementById('volume-slider').value = state.volume;
-        document.getElementById('volume-val').textContent = `${Math.round(state.volume * 100)}%`;
+        loadFromDrive();
 
         window.onload = function () {
             requestAnimationFrame(animate);
         };
     </script>
 
-    <!-- ========================================================== -->
-    <!-- FIREBASE AUTHENTICATION (game-44f7b)                       -->
-    <!-- ========================================================== -->
+    <!-- FIREBASE AUTHENTICATION -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
@@ -1669,6 +1603,7 @@
                 userEmailLabel.textContent = '✓ ' + user.email;
                 authPanel.classList.add('hidden');
                 toolBody.classList.remove('hidden');
+                if (typeof window.loadFromDrive === 'function') window.loadFromDrive();
             } else {
                 authPanel.classList.remove('hidden');
                 toolBody.classList.add('hidden');
